@@ -1,0 +1,5 @@
+*.o
+*.exe
+logs/
+exports/
+tests/out_test.*
