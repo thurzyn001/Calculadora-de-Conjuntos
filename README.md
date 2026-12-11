@@ -30,6 +30,20 @@ Windows (PowerShell, sem make):
 .\build.ps1 build     # gera calculadora.exe
 .\build.ps1 test      # compila e executa os testes
 .\build.ps1 run
+.\build.ps1 zip       # gera Calculadora-de-Conjuntos-envio.zip (sem .exe/.ps1/.git)
+```
+
+Se o PowerShell bloquear a execucao de scripts (`ExecutionPolicy`), ou se voce estiver no **Prompt de Comando (CMD)** (onde `.\build.ps1` abre o arquivo no Bloco de Notas em vez de executar), rode explicitamente via `powershell`:
+
+```cmd
+powershell -ExecutionPolicy Bypass -File .\build.ps1 build
+powershell -ExecutionPolicy Bypass -File .\build.ps1 zip
+```
+
+Ou compile diretamente com o `gcc`:
+
+```powershell
+gcc -std=gnu11 -Wall -Wextra -O2 src/common.c src/utf8.c src/platform.c src/logger.c src/greek.c src/set.c src/venn.c src/import.c src/expr.c src/relation.c src/report.c src/export.c src/input.c src/menus.c src/main.c -o calculadora.exe -lm
 ```
 
 Linux, macOS ou Windows com make:
@@ -38,6 +52,7 @@ Linux, macOS ou Windows com make:
 make          # gera ./calculadora
 make test     # executa os testes unitarios
 make run
+make zip      # gera pacote limpo para envio por e-mail
 ```
 
 ## Como usar com elementos comuns e letras gregas

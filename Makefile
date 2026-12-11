@@ -39,6 +39,14 @@ run: $(BIN)
 	./$(BIN)
 
 clean:
-	rm -f src/*.o $(BIN) $(TEST)
+	rm -f src/*.o tests/*.o tests/out_test.* $(BIN) $(TEST)
 
-.PHONY: all test run clean
+zip:
+ifeq ($(OS),Windows_NT)
+	powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 zip
+else
+	rm -f Calculadora-de-Conjuntos-envio.zip
+	zip -r Calculadora-de-Conjuntos-envio.zip src tests docs README.md TODO.md AGENTS.md LICENSE Makefile -x "*.exe" "*.o" "*.zip" "tests/out_test.*"
+endif
+
+.PHONY: all test run clean zip

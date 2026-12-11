@@ -16,6 +16,7 @@
 - [x] Limpeza de tela (`cls`) e pausa entre menus, opcoes e entradas
 - [x] Menus, ajuda, visualizacao do log
 - [x] Testes unitarios, README, plano, arquitetura, AGENTS
+- [x] Empacotamento limpo para envio por e-mail (`.\build.ps1 zip` / `make zip`)
 
 ## Backlog
 
